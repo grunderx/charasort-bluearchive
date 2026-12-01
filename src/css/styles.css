@@ -107,6 +107,73 @@ input[type="checkbox"] {
   width: 0%;
 }
 
+.sorter-images {
+  justify-content: center;
+  gap: 64px;
+  margin: 0 auto;
+  display: flex;
+  width: 85%;
+  margin-bottom: 20px;
+}
+.sorter-images > .image {
+  background-color: white;
+  border: 1px solid var(--color-main-mid);
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+  flex-direction: column;
+  padding: 0;
+
+  width: 40%;
+  min-width: 180px;
+  max-width: 240px;
+  height: auto;
+  min-height: 240px;
+  max-height: 320px;
+}
+.sorter-images > .image:hover{
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 0 10px var(--color-gold);
+  cursor: pointer;
+}
+.sorter-images > .image > img {
+  width: 100%;
+  height: auto;
+}
+.sorter-images > .image > .image-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 2px;
+  font-weight: bold;
+  font-size: 0.9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: rgb(from var(--color-main-dark) r g b / 0.8);
+  color: #FFF;
+}
+
+.sorter-buttons {
+  justify-content: center;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  width: 85%;
+}
+.sorter-buttons > .button {
+  height: 100%;
+}
+.sorter-buttons > .button:nth-child(1 of :not(.hidden)),
+.sorter-buttons > .button:nth-child(2 of :not(.hidden)) {
+  flex: 1;
+}
+.sorter-buttons > .button:nth-child(n + 3 of :not(.hidden)) {
+  flex: 1;
+}
+
 .sorter {
   margin: 0px auto;
   display: grid;

@@ -48,7 +48,33 @@
             </div>
         </div>
 
-        <div class="sorter">
+        <div class="sorter-images">
+            <div class="image">
+                <img src="src/assets/Arona.jpg" id="left-img" class="image">
+                <div id="left-text" class="image-name hidden"></div>
+            </div>
+            <div class="image">
+                <img src="src/assets/Plana.jpg" id="right-img" class="image">
+                <div id="right-text" class="image-name hidden"></div>
+            </div>
+        </div>
+
+        <div class="sorter-buttons">
+            <button id="start-btn" class="btn button starting">Click to Start!</button>
+            <button id="load-btn" class="btn button starting hidden">Load <span></span></button>
+            
+            <div class="loading hidden">Loading...</div>
+
+            <button id="undo-btn" class="btn button sorting hidden">Undo</button>
+            <button id="tie-btn" class="btn button sorting hidden">Tie</button>
+            <button id="save-btn" class="btn button sorting hidden">Save Progress</button>
+
+            <button id="result-save-btn" class="btn button finished hidden">Generate Result URL</button>
+            <button id="result-gen-img-btn" class="btn button finished hidden">Generate Image</button>
+            <button id="result-gen-text-btn" class="btn button finished hidden">Generate Text List</button>
+        </div>
+
+        <!-- <div class="sorter">
             <img src="src/assets/Arona.jpg" id="left-img" class="left sort image">
 
             <div id="start-btn" class="starting start sorter-control">Click to Start!</div>
@@ -68,7 +94,7 @@
 
             <div id="left-text" class="left sort text hidden"><p></p></div>
             <div id="right-text" class="right sort text hidden"><p></p></div>
-        </div>
+        </div> -->
     </div>
 
     <div id="options-section" class="section-container">

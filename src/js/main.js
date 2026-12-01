@@ -191,11 +191,8 @@ function init() {
 
   /** Show load button if save data exists. */
   if (storedSaveType) {
-    document.querySelector('.starting.load.sorter-control > span').insertAdjacentText('beforeend', storedSaveType);
-    document.querySelectorAll('.starting.sorter-control').forEach(el => {
-      el.style['grid-row'] = 'span 3';
-      el.classList.remove('hidden');
-    });
+    document.querySelector('#load-btn > span').insertAdjacentText('beforeend', storedSaveType);
+    document.querySelector('#load-btn').classList.remove('hidden');
   }
 
   setLatestDataset();
@@ -329,16 +326,16 @@ function start() {
 
   /** Disable all checkboxes and hide/show appropriate parts while we preload the images. */
   document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.disabled = true);
-  document.querySelectorAll('.starting.sorter-control').forEach(el => el.classList.add('hidden'));
-  document.querySelector('.loading.sorter-control').classList.remove('hidden');
+  document.querySelectorAll('.sorter-buttons > .starting').forEach(el => el.classList.add('hidden'));
+  document.querySelector('.sorter-buttons > .loading').classList.remove('hidden');
   document.querySelector('.progress').classList.remove('hidden');
   loading = true;
 
   preloadImages().then(() => {
     loading = false;
-    document.querySelector('.loading.sorter-control').classList.add('hidden');
-    document.querySelectorAll('.sorting.sorter-control').forEach(el => el.classList.remove('hidden'));
-    document.querySelectorAll('.sort.text').forEach(el => el.classList.remove('hidden'));
+    document.querySelector('.sorter-buttons > .loading').classList.add('hidden');
+    document.querySelectorAll('.sorter-buttons > .sorting').forEach(el => el.classList.remove('hidden'));
+    document.querySelectorAll('.sorter-images > .image > .image-name').forEach(el => el.classList.remove('hidden'));
     display();
   });
 }
@@ -542,14 +539,14 @@ function result(imageNum = 5) {
   // Hide mobile controls
   setMobileControlsDisplay(false);
 
-  document.querySelectorAll('.finished.sorter-control').forEach(el => el.classList.remove('hidden'));
+  document.querySelectorAll('.sorter-buttons > .finished').forEach(el => el.classList.remove('hidden'));
   document.querySelector('#result-img-count-selector').classList.remove('hidden');
   document.querySelector('.time.taken').classList.remove('hidden');
   document.querySelector('#results-section').classList.remove('hidden');
   document.querySelector('#results').classList.remove('hidden');
   
-  document.querySelectorAll('.sorting.sorter-control').forEach(el => el.classList.add('hidden'));
-  document.querySelectorAll('.sort.text').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.sorter-buttons > .sorting').forEach(el => el.classList.add('hidden'));
+  // document.querySelectorAll('.sort.text').forEach(el => el.classList.add('hidden'));
   document.querySelector('#options-section').classList.add('hidden');
   document.querySelector('#info-section').classList.add('hidden');
   document.querySelector('.controls-toggle').classList.add('hidden');
