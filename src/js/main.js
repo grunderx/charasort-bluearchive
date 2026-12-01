@@ -191,7 +191,7 @@ function init() {
 
   /** Show load button if save data exists. */
   if (storedSaveType) {
-    document.querySelector('#load-btn > span').insertAdjacentText('beforeend', storedSaveType);
+    document.querySelector('#load-btn > span > span').insertAdjacentText('beforeend', storedSaveType);
     document.querySelector('#load-btn').classList.remove('hidden');
   }
 

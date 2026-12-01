@@ -157,21 +157,22 @@ input[type="checkbox"] {
 }
 
 .sorter-buttons {
-  justify-content: center;
-  margin: 0 auto;
   display: flex;
+  align-items: stretch;
+  justify-content: center;
   gap: 16px;
   width: 85%;
+  margin: 0 auto;
 }
+
 .sorter-buttons > .button {
-  height: 100%;
-}
-.sorter-buttons > .button:nth-child(1 of :not(.hidden)),
-.sorter-buttons > .button:nth-child(2 of :not(.hidden)) {
   flex: 1;
-}
-.sorter-buttons > .button:nth-child(n + 3 of :not(.hidden)) {
-  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .sorter {
@@ -347,23 +348,24 @@ label:hover {
   font-size: 0.75em;
 }
 
+
 .results-buttons {
-  justify-content: center;
-  margin: 0 auto;
   display: flex;
+  align-items: stretch;
+  justify-content: center;
   gap: 16px;
-  width: 95%;
-  margin-bottom: 20px;
+  width: 85%;
+  margin: 0 auto;
 }
+
 .results-buttons > .button {
-  height: 100%;
-}
-.results-buttons > .button:nth-child(1 of :not(.hidden)),
-.results-buttons > .button:nth-child(2 of :not(.hidden)) {
   flex: 1;
-}
-.results-buttons > .button:nth-child(n + 3 of :not(.hidden)) {
-  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .results {
