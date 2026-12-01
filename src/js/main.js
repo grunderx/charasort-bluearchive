@@ -539,7 +539,6 @@ function result(imageNum = 5) {
   // Hide mobile controls
   setMobileControlsDisplay(false);
 
-  document.querySelectorAll('.sorter-buttons > .finished').forEach(el => el.classList.remove('hidden'));
   document.querySelector('#result-img-count-selector').classList.remove('hidden');
   document.querySelector('.time.taken').classList.remove('hidden');
   document.querySelector('#results-section').classList.remove('hidden');
@@ -727,20 +726,12 @@ function generateImage() {
   html2canvas(container).then(canvas => {
     document.body.removeChild(container);
     const dataURL = canvas.toDataURL('image/jpeg', 0.6);
-    const imgButton = document.querySelector('.finished.getimg.sorter-control');
-    const resetButton = document.createElement('a');
-
-    imgButton.removeEventListener('click', generateImage);
-    imgButton.innerHTML = '';
-    imgButton.insertAdjacentHTML('beforeend', `<a href="${dataURL}" download="${filename}">Download Image</a><br><br>`);
-
-    resetButton.insertAdjacentText('beforeend', 'Reset');
-    resetButton.addEventListener('click', (event) => {
-      imgButton.addEventListener('click', generateImage);
-      imgButton.innerHTML = 'Generate Image';
-      event.stopPropagation();
-    });
-    imgButton.insertAdjacentElement('beforeend', resetButton);
+    const link = document.createElement('a');
+    link.href = dataURL;
+    link.download = filename || 'result.jpg';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   });
 }
 

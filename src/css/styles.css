@@ -347,6 +347,25 @@ label:hover {
   font-size: 0.75em;
 }
 
+.results-buttons {
+  justify-content: center;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  width: 95%;
+  margin-bottom: 20px;
+}
+.results-buttons > .button {
+  height: 100%;
+}
+.results-buttons > .button:nth-child(1 of :not(.hidden)),
+.results-buttons > .button:nth-child(2 of :not(.hidden)) {
+  flex: 1;
+}
+.results-buttons > .button:nth-child(n + 3 of :not(.hidden)) {
+  flex: 1;
+}
+
 .results {
   display: flex;
   flex-direction: column;
