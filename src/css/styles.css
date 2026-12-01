@@ -823,4 +823,16 @@ input[type='checkbox'] {
   .result.image {
     width: 100px;
   }
+
+  .sorter-images {
+    width: 95%;
+    gap: 16px;
+  }
+
+  .sorter-images > .image {
+    width: 48%;
+    min-width: 0;       /* Overrides the 180px floor so cards can shrink */
+    min-height: unset;  /* Overrides the 240px floor so height scales proportionally */
+  }
+
 }
