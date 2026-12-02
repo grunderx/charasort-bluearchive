@@ -29,6 +29,10 @@
     <script src="src/js/lz-string.min.js"></script>
     <script src="src/js/seedrandom.min.js"></script>
     <script src="src/js/theme_switcher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/utc.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/timezone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/advancedFormat.js"></script>
     <script src="src/js/main.js"></script>
 </head>
 
@@ -108,7 +112,8 @@
             <button id="result-gen-text-btn" class="btn button">Generate Text List</button>
         </div>
 
-        <div id="result-img-count-selector" class="image selector hidden">Display Images for Result and Generate Image: </div>
+        <div id="result-img-count-selector" class="image selector hidden">Image Count: </div>
+
         <div class="time taken"></div>
         <br>
         <div id="results" class="results hidden"></div>

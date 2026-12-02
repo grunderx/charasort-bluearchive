@@ -1,3 +1,7 @@
+dayjs.extend(window.dayjs_plugin_utc);
+dayjs.extend(window.dayjs_plugin_timezone);
+dayjs.extend(window.dayjs_plugin_advancedFormat);
+
 /** @type {CharData} */
 let characterData       = [];   // Initial character data set used.
 /** @type {CharData} */
@@ -550,7 +554,7 @@ function result(imageNum = 5) {
   document.querySelector('#info-section').classList.add('hidden');
   document.querySelector('.controls-toggle').classList.add('hidden');
 
-  const timeStr = `This sorter was completed on ${new Date(timestamp + timeTaken).toString()} and took ${msToReadableTime(timeTaken)}. <br><br> <button class="btn" onclick="location.href='${location.protocol}//${sorterURL}'">Do another sorter</button>`;
+  const timeStr = `This sorter was completed on <b>${dayjs(timestamp + timeTaken).format('DD MMMM YYYY HH:mm:ss z')}</b> and took <b>${msToReadableTime(timeTaken)}</b>. <br><br> <button class="btn" onclick="location.href='${location.protocol}//${sorterURL}'">Do another sorter</button>`;
   const imgRes = (char, num) => {
     const charName = reduceTextWidth(char.name, 'Arial 12px', 130);
     const charTooltip = char.name !== charName ? char.name : '';
