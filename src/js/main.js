@@ -104,9 +104,9 @@ function init() {
   document.querySelector('#start-btn').addEventListener('click', start);
   document.querySelector('#load-btn').addEventListener('click', loadProgress);
 
-  document.querySelector('#left-img').addEventListener('click', () => pick('left'));
+  document.querySelector('#left-img-panel').addEventListener('click', () => pick('left'));
   document.querySelector('#mobile-left-btn').addEventListener('click', () => pick('left'));
-  document.querySelector('#right-img').addEventListener('click', () => pick('right'));
+  document.querySelector('#right-img-panel').addEventListener('click', () => pick('right'));
   document.querySelector('#mobile-right-btn').addEventListener('click', () => pick('right'));
   
   document.querySelector('#tie-btn').addEventListener('click', () => pick('tie'));
