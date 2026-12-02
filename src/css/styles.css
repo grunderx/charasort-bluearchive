@@ -844,4 +844,8 @@ input[type='checkbox'] {
     min-height: unset;  /* Overrides the 240px floor so height scales proportionally */
   }
 
+  .btn {
+    padding: 8px 8px;
+  }
+
 }
