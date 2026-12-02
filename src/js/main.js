@@ -340,6 +340,7 @@ function start() {
     document.querySelector('.sorter-buttons > .loading').classList.add('hidden');
     document.querySelectorAll('.sorter-buttons > .sorting').forEach(el => el.classList.remove('hidden'));
     document.querySelectorAll('.sorter-images > .image > .image-name').forEach(el => el.classList.remove('hidden'));
+    document.querySelectorAll('.sorter-images > .vs').forEach(el => el.classList.remove('hidden'));
     display();
   });
 }

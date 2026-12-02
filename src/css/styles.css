@@ -109,11 +109,16 @@ input[type="checkbox"] {
 
 .sorter-images {
   justify-content: center;
-  gap: 64px;
+  align-items: center;
+  gap: 20px;
   margin: 0 auto;
   display: flex;
   width: 85%;
   margin-bottom: 20px;
+}
+.sorter-images > .vs {
+  font-size: 1.5em;
+  font-family: 'Black Ops One', Arial, Helvetica, sans-serif;
 }
 .sorter-images > .image {
   background-color: white;
@@ -824,9 +829,13 @@ input[type='checkbox'] {
     width: 100px;
   }
 
-  .sorter-images {
+  .sorter-images, .sorter-buttons, .results-buttons {
     width: 95%;
     gap: 16px;
+  }
+
+  .sorter-images > .vs {
+    font-size: 1.25em;
   }
 
   .sorter-images > .image {
