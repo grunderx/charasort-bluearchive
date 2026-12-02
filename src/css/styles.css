@@ -131,6 +131,8 @@ input[type="checkbox"] {
   height: auto;
   min-height: 240px;
   max-height: 320px;
+
+  transition: box-shadow 0.075s linear 0s;
 }
 .sorter-images > .image:hover{
   border: 1px solid var(--color-gold);
@@ -319,13 +321,13 @@ input[type="checkbox"] {
   font-size: 0.5em;
 }
 
-label {
+/* label {
   cursor: pointer;
 }
 
 label:hover {
   color: var(--color-hover-accent);
-}
+} */
 
 .options > .large.option, .options > hr {
   grid-column: span 3;
@@ -355,7 +357,7 @@ label:hover {
   justify-content: center;
   gap: 16px;
   width: 85%;
-  margin: 0 auto;
+  margin: 0px auto 20px;
 }
 
 .results-buttons > .button {
@@ -585,10 +587,11 @@ input[type='checkbox'] {
   background-color: var(--color-bg);
   border-radius: 5px;
   min-height: 2em;
+  transition: background-color 0.075s linear 0s;
 }
 
 .checkbox-wrapper:hover {
-  background-color: var(--color-yellow);
+  background-color: oklch(from var(--color-bg) calc(l + 0.05) c h);
 }
 
 .checkbox-wrapper-wide {
@@ -598,6 +601,11 @@ input[type='checkbox'] {
   grid-column: span 3;
   margin-left: auto;
   margin-right: auto;
+  transition: color 0.075s linear 0s;
+}
+
+.checkbox-wrapper-wide:hover {
+  color: var(--color-main-link);
 }
 
 .checkbox-label {
@@ -612,15 +620,17 @@ input[type='checkbox'] {
   font-weight: bold;
   text-align: center;
   text-decoration: none;
-  color: var(--color-main-dark);
-  background-color: white;
-  border: 1px solid var(--color-main-mid);
+  color: white;
+  background-color: var(--color-main-dark);
+  border-width: 0px;
+  border-style: solid;
   border-radius: 5px;
   cursor: pointer;
+  transition: background-color 0.075s linear 0s;
 }
 
 .btn:hover {
-  background-color: var(--color-yellow);
+  background-color: oklch(from var(--color-main-dark) calc(l + 0.1) c h);
 }
 
 .btn:active {
