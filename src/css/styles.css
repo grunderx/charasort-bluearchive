@@ -804,6 +804,10 @@ input[type='checkbox'] {
     word-break: break-word;
     hyphens: auto;
   }
+
+  .result.image .rank {
+    font-size: 0.8em;
+  }
 }
 
 @media screen and (max-width: 576px) {
