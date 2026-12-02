@@ -55,7 +55,7 @@
 }
 
 body {
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-family: 'Saira', Arial, Helvetica, sans-serif;
   font-size: 16px;
   color: var(--color-text);
   background-color: var(--color-bg);
@@ -320,14 +320,6 @@ input[type="checkbox"] {
 .options > div {
   font-size: 0.5em;
 }
-
-/* label {
-  cursor: pointer;
-}
-
-label:hover {
-  color: var(--color-hover-accent);
-} */
 
 .options > .large.option, .options > hr {
   grid-column: span 3;
