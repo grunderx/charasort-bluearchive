@@ -574,11 +574,17 @@ function result(imageNum = 5) {
   const resultTable = document.querySelector('.results');
   const timeElem = document.querySelector('.time.taken');
 
-  resultTable.innerHTML = '<div class="results-images"></div><div class="results-list"></div>';
+  resultTable.innerHTML = '<div class="results-images"></div> <div class="results-column"><div id="results-list-col-1" class="results-list"></div><div id="results-list-col-2" class="results-list"></div></div>';
   timeElem.innerHTML = timeStr;
 
   const imagesContainer = resultTable.querySelector('.results-images');
-  const listContainer = resultTable.querySelector('.results-list');
+  const listContainerCol1 = resultTable.querySelector('#results-list-col-1');
+  const listContainerCol2 = resultTable.querySelector('#results-list-col-2');
+
+  // Group the results
+  const countPerColumn = Math.ceil(characterDataToSort.slice(imageNum).length / 2);
+  const col1Range = [imageNum, imageNum + countPerColumn];
+  const col2Range = [imageNum + countPerColumn, imageNum + countPerColumn * 2];
 
   characterDataToSort.forEach((val, idx) => {
     const characterIndex = finalSortedIndexes[idx];
@@ -586,7 +592,11 @@ function result(imageNum = 5) {
     if (imageDisplay-- > 0) {
       imagesContainer.insertAdjacentHTML('beforeend', imgRes(character, rankNum));
     } else {
-      listContainer.insertAdjacentHTML('beforeend', res(character, rankNum));
+      if (idx >= col1Range[0] && idx < col1Range[1]) {
+        listContainerCol1.insertAdjacentHTML('beforeend', res(character, rankNum));
+      } else {
+        listContainerCol2.insertAdjacentHTML('beforeend', res(character, rankNum));
+      }
     }
     finalCharacters.push({ rank: rankNum, name: character.name });
 

@@ -437,33 +437,29 @@ label:hover {
 .results-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-main-mid);
-  border-radius: 8px;
   overflow: hidden;
   font-size: 0.75em;
+  width: 50%;
+}
+
+.results-column {
+  display: flex;
 }
 
 .result {
   display: flex;
   align-items: center;
-  padding: 6px 12px;
+  padding: 6px 0px 6px;
+  margin: 0px 6px 0px;
   font-size: 0.875em;
-  border-bottom: 1px solid var(--color-main-mid);
-}
-
-.result:last-child {
-  border-bottom: none;
-}
-
-.result:nth-child(even) {
-  background-color: var(--color-bg-light);
+  border-bottom: 1.2px solid var(--color-main-mid);
 }
 
 .result .rank {
-  width: 40px;
+  width: 30px;
   font-weight: bold;
   text-align: right;
-  margin-right: 12px;
+  margin-right: 8px;
   flex-shrink: 0;
 }
 
