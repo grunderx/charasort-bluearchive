@@ -1,3 +1,7 @@
+dayjs.extend(window.dayjs_plugin_utc);
+dayjs.extend(window.dayjs_plugin_timezone);
+dayjs.extend(window.dayjs_plugin_advancedFormat);
+
 /** @type {CharData} */
 let characterData       = [];   // Initial character data set used.
 /** @type {CharData} */
@@ -100,9 +104,9 @@ function init() {
   document.querySelector('#start-btn').addEventListener('click', start);
   document.querySelector('#load-btn').addEventListener('click', loadProgress);
 
-  document.querySelector('#left-img').addEventListener('click', () => pick('left'));
+  document.querySelector('#left-img-panel').addEventListener('click', () => pick('left'));
   document.querySelector('#mobile-left-btn').addEventListener('click', () => pick('left'));
-  document.querySelector('#right-img').addEventListener('click', () => pick('right'));
+  document.querySelector('#right-img-panel').addEventListener('click', () => pick('right'));
   document.querySelector('#mobile-right-btn').addEventListener('click', () => pick('right'));
   
   document.querySelector('#tie-btn').addEventListener('click', () => pick('tie'));
@@ -191,11 +195,8 @@ function init() {
 
   /** Show load button if save data exists. */
   if (storedSaveType) {
-    document.querySelector('.starting.load.sorter-control > span').insertAdjacentText('beforeend', storedSaveType);
-    document.querySelectorAll('.starting.sorter-control').forEach(el => {
-      el.style['grid-row'] = 'span 3';
-      el.classList.remove('hidden');
-    });
+    document.querySelector('#load-btn > span > span').insertAdjacentText('beforeend', storedSaveType);
+    document.querySelector('#load-btn').classList.remove('hidden');
   }
 
   setLatestDataset();
@@ -329,16 +330,17 @@ function start() {
 
   /** Disable all checkboxes and hide/show appropriate parts while we preload the images. */
   document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.disabled = true);
-  document.querySelectorAll('.starting.sorter-control').forEach(el => el.classList.add('hidden'));
-  document.querySelector('.loading.sorter-control').classList.remove('hidden');
+  document.querySelectorAll('.sorter-buttons > .starting').forEach(el => el.classList.add('hidden'));
+  document.querySelector('.sorter-buttons > .loading').classList.remove('hidden');
   document.querySelector('.progress').classList.remove('hidden');
   loading = true;
 
   preloadImages().then(() => {
     loading = false;
-    document.querySelector('.loading.sorter-control').classList.add('hidden');
-    document.querySelectorAll('.sorting.sorter-control').forEach(el => el.classList.remove('hidden'));
-    document.querySelectorAll('.sort.text').forEach(el => el.classList.remove('hidden'));
+    document.querySelector('.sorter-buttons > .loading').classList.add('hidden');
+    document.querySelectorAll('.sorter-buttons > .sorting').forEach(el => el.classList.remove('hidden'));
+    document.querySelectorAll('.sorter-images > .image > .image-name').forEach(el => el.classList.remove('hidden'));
+    document.querySelectorAll('.sorter-images > .vs').forEach(el => el.classList.remove('hidden'));
     display();
   });
 }
@@ -542,19 +544,18 @@ function result(imageNum = 5) {
   // Hide mobile controls
   setMobileControlsDisplay(false);
 
-  document.querySelectorAll('.finished.sorter-control').forEach(el => el.classList.remove('hidden'));
   document.querySelector('#result-img-count-selector').classList.remove('hidden');
   document.querySelector('.time.taken').classList.remove('hidden');
   document.querySelector('#results-section').classList.remove('hidden');
   document.querySelector('#results').classList.remove('hidden');
   
-  document.querySelectorAll('.sorting.sorter-control').forEach(el => el.classList.add('hidden'));
-  document.querySelectorAll('.sort.text').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.sorter-buttons > .sorting').forEach(el => el.classList.add('hidden'));
+  // document.querySelectorAll('.sort.text').forEach(el => el.classList.add('hidden'));
   document.querySelector('#options-section').classList.add('hidden');
   document.querySelector('#info-section').classList.add('hidden');
   document.querySelector('.controls-toggle').classList.add('hidden');
 
-  const timeStr = `This sorter was completed on ${new Date(timestamp + timeTaken).toString()} and took ${msToReadableTime(timeTaken)}. <br><br> <button class="btn" onclick="location.href='${location.protocol}//${sorterURL}'">Do another sorter</button>`;
+  const timeStr = `This sorter was completed on <b>${dayjs(timestamp + timeTaken).format('DD MMMM YYYY HH:mm:ss z')}</b> and took <b>${msToReadableTime(timeTaken)}</b>. <br><br> <button class="btn" onclick="location.href='${location.protocol}//${sorterURL}'">Do another sorter</button>`;
   const imgRes = (char, num) => {
     const charName = reduceTextWidth(char.name, 'Arial 12px', 130);
     const charTooltip = char.name !== charName ? char.name : '';
@@ -574,11 +575,17 @@ function result(imageNum = 5) {
   const resultTable = document.querySelector('.results');
   const timeElem = document.querySelector('.time.taken');
 
-  resultTable.innerHTML = '<div class="results-images"></div><div class="results-list"></div>';
+  resultTable.innerHTML = '<div class="results-images"></div> <div class="results-column"><div id="results-list-col-1" class="results-list"></div><div id="results-list-col-2" class="results-list"></div></div>';
   timeElem.innerHTML = timeStr;
 
   const imagesContainer = resultTable.querySelector('.results-images');
-  const listContainer = resultTable.querySelector('.results-list');
+  const listContainerCol1 = resultTable.querySelector('#results-list-col-1');
+  const listContainerCol2 = resultTable.querySelector('#results-list-col-2');
+
+  // Group the results
+  const countPerColumn = Math.ceil(characterDataToSort.slice(imageNum).length / 2);
+  const col1Range = [imageNum, imageNum + countPerColumn];
+  const col2Range = [imageNum + countPerColumn, imageNum + countPerColumn * 2];
 
   characterDataToSort.forEach((val, idx) => {
     const characterIndex = finalSortedIndexes[idx];
@@ -586,7 +593,11 @@ function result(imageNum = 5) {
     if (imageDisplay-- > 0) {
       imagesContainer.insertAdjacentHTML('beforeend', imgRes(character, rankNum));
     } else {
-      listContainer.insertAdjacentHTML('beforeend', res(character, rankNum));
+      if (idx >= col1Range[0] && idx < col1Range[1]) {
+        listContainerCol1.insertAdjacentHTML('beforeend', res(character, rankNum));
+      } else {
+        listContainerCol2.insertAdjacentHTML('beforeend', res(character, rankNum));
+      }
     }
     finalCharacters.push({ rank: rankNum, name: character.name });
 
@@ -730,20 +741,12 @@ function generateImage() {
   html2canvas(container).then(canvas => {
     document.body.removeChild(container);
     const dataURL = canvas.toDataURL('image/jpeg', 0.6);
-    const imgButton = document.querySelector('.finished.getimg.sorter-control');
-    const resetButton = document.createElement('a');
-
-    imgButton.removeEventListener('click', generateImage);
-    imgButton.innerHTML = '';
-    imgButton.insertAdjacentHTML('beforeend', `<a href="${dataURL}" download="${filename}">Download Image</a><br><br>`);
-
-    resetButton.insertAdjacentText('beforeend', 'Reset');
-    resetButton.addEventListener('click', (event) => {
-      imgButton.addEventListener('click', generateImage);
-      imgButton.innerHTML = 'Generate Image';
-      event.stopPropagation();
-    });
-    imgButton.insertAdjacentElement('beforeend', resetButton);
+    const link = document.createElement('a');
+    link.href = dataURL;
+    link.download = filename || 'result.jpg';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   });
 }
 

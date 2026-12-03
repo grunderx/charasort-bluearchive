@@ -12,9 +12,12 @@
 
     <link rel="stylesheet" type="text/css" href="src/css/reset.css">
     <link rel="stylesheet" type="text/css" href="src/css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+
 
     <script src="src/js/data.js"></script>
     <!-- !! IMPORTANT !! -->
@@ -29,6 +32,10 @@
     <script src="src/js/lz-string.min.js"></script>
     <script src="src/js/seedrandom.min.js"></script>
     <script src="src/js/theme_switcher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/utc.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/timezone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/advancedFormat.js"></script>
     <script src="src/js/main.js"></script>
 </head>
 
@@ -48,26 +55,27 @@
             </div>
         </div>
 
-        <div class="sorter">
-            <img src="src/assets/Arona.jpg" id="left-img" class="left sort image">
+        <div class="sorter-images">
+            <div id="left-img-panel" class="image">
+                <img src="src/assets/Arona.jpg" id="left-img" class="image">
+                <div id="left-text" class="image-name hidden"></div>
+            </div>
+            <div class="vs hidden">VS</div>
+            <div id="right-img-panel" class="image">
+                <img src="src/assets/Plana.jpg" id="right-img" class="image">
+                <div id="right-text" class="image-name hidden"></div>
+            </div>
+        </div>
 
-            <div id="start-btn" class="starting start sorter-control">Click to Start!</div>
-            <div id="load-btn" class="starting load sorter-control hidden">Load <span></span></div>
+        <div class="sorter-buttons">
+            <button id="start-btn" class="btn button starting">Click to Start!</button>
+            <button id="load-btn" class="btn button starting hidden"><span>Load <span></span></span></button>
+            
+            <div class="loading hidden">Loading...</div>
 
-            <div class="loading sorter-control hidden"><div></div><span>Loading...</span></div>
-
-            <div id="tie-btn" class="sorting tie sorter-control hidden">Tie</div>
-            <div id="undo-btn" class="sorting undo sorter-control hidden">Undo</div>
-            <div id="save-btn" class="sorting save sorter-control hidden">Save Progress</div>
-
-            <div id="result-save-btn" class="finished save sorter-control hidden">Generate Result URL</div>
-            <div id="result-gen-img-btn" class="finished getimg sorter-control hidden">Generate Image</div>
-            <div id="result-gen-text-btn" class="finished list sorter-control hidden">Generate Text List</div>
-
-            <img src="src/assets/Plana.jpg" id="right-img" class="right sort image">
-
-            <div id="left-text" class="left sort text hidden"><p></p></div>
-            <div id="right-text" class="right sort text hidden"><p></p></div>
+            <button id="undo-btn" class="btn button sorting hidden">Undo</button>
+            <button id="tie-btn" class="btn button sorting hidden">Tie</button>
+            <button id="save-btn" class="btn button sorting hidden">Save Progress</button>
         </div>
     </div>
 
@@ -80,7 +88,14 @@
     </div>
 
     <div id="results-section" class="section-container hidden">
-        <div id="result-img-count-selector" class="image selector hidden">Display Images for Result and Generate Image: </div>
+        <div class="results-buttons">
+            <button id="result-save-btn" class="btn button">Generate URL</button>
+            <button id="result-gen-img-btn" class="btn button">Generate Image</button>
+            <button id="result-gen-text-btn" class="btn button">Generate Text List</button>
+        </div>
+
+        <div id="result-img-count-selector" class="image selector hidden">Image Count: </div>
+
         <div class="time taken"></div>
         <br>
         <div id="results" class="results hidden"></div>
